@@ -37,3 +37,6 @@ prisma/*.db-journal
 
 # Vercel
 .vercel
+
+# Coverage
+coverage

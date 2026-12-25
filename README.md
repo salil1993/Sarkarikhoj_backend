@@ -1,6 +1,16 @@
-# Sarkarikhoj backend
+# Sarkarikhoj Backend
 
 Next.js **App Router** API for government scheme discovery, eligibility checks (strict and scored modes), trending, analytics, and admin tooling. Data is stored in **MySQL** via **Prisma**.
+
+## Features
+
+- Scheme listing, filtering, search and trending endpoints
+- Eligibility checking in strict and scored modes
+- Programmatic SEO surfaces (category, location, income)
+- User registration, notifications and recommendations
+- Admin APIs (schemes, blogs, users, settings, collections, audit logs, CSV import) gated by `ADMIN_SECRET`
+- First-party analytics events and dashboard
+- Optional LLM content generation (Groq or OpenAI) and optional Upstash Redis rate limiting and caching
 
 ## Stack
 
@@ -109,6 +119,17 @@ Production:
 npx prisma migrate deploy
 ```
 
+## Project structure
+
+```
+app/api/       Next.js route handlers (public, user, admin, analytics)
+controllers/   request handling for list and admin endpoints
+services/      business logic (eligibility, SEO, analytics, ingestion, ...)
+utils/         validation, CORS, caching, rate limiting, errors
+prisma/        schema, migrations, seed
+tests/         Vitest tests (npm test)
+```
+
 ## Documentation
 
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** — Vercel, Hostinger/MySQL, `DATABASE_URL`, CORS, Upstash
@@ -116,3 +137,7 @@ npx prisma migrate deploy
 ## License
 
 Private project (`"private": true` in `package.json`).
+
+## Author
+
+Salil Samdarshy - https://github.com/salil1993
