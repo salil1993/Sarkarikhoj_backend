@@ -1,6 +1,18 @@
-# Sarkarikhoj Backend
+<h1 align="center">🏛️ Sarkarikhoj Backend</h1>
 
-Next.js **App Router** API for government scheme discovery, eligibility checks (strict and scored modes), trending, analytics, and admin tooling. Data is stored in **MySQL** via **Prisma**.
+<p align="center">
+  <strong>Next.js App Router API</strong> for government scheme discovery, eligibility checks (strict and scored modes), trending, analytics and admin tooling, backed by MySQL via Prisma.
+</p>
+
+<p align="center">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white">
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white">
+  <img alt="Node" src="https://img.shields.io/badge/Node-20%2B-5FA04E?logo=nodedotjs&logoColor=white">
+  <img alt="Zod" src="https://img.shields.io/badge/validation-Zod-3E67B1">
+  <img alt="Vitest" src="https://img.shields.io/badge/tests-Vitest-6E9F18?logo=vitest&logoColor=white">
+</p>
 
 ## Features
 
@@ -12,43 +24,51 @@ Next.js **App Router** API for government scheme discovery, eligibility checks (
 - First-party analytics events and dashboard
 - Optional LLM content generation (Groq or OpenAI) and optional Upstash Redis rate limiting and caching
 
-## Stack
+## Tech Stack
 
-- **Runtime:** Node.js 20+
-- **Framework:** Next.js 15
-- **ORM:** Prisma 6 + MySQL
-- **Validation:** Zod
-- **Optional:** Upstash Redis (rate limits, short-lived caches)
+| Area | Choice |
+| --- | --- |
+| Runtime | Node.js 20+ |
+| Framework | Next.js 15 (App Router) |
+| ORM / Database | Prisma 6 + MySQL |
+| Validation | Zod |
+| Optional | Upstash Redis (rate limits, short-lived caches) |
+| Testing | Vitest |
 
-## Quick start
+## Getting Started
 
-```bash
-npm install
-cp .env.example .env
-# Set DATABASE_URL (see .env.example comments)
+1. Install and configure:
 
-npm run db:migrate:dev
-npm run db:seed
-npm run dev
-```
+   ```bash
+   npm install
+   cp .env.example .env
+   # Set DATABASE_URL (see .env.example comments)
+   ```
 
-If you already have `schemes` but seed fails with “table does not exist” (e.g. `tags`), apply pending migrations, then seed:
+2. Migrate, seed and run:
 
-```bash
-npm run db:migrate
-npm run db:seed
-```
+   ```bash
+   npm run db:migrate:dev
+   npm run db:seed
+   npm run dev
+   ```
 
-Or in one command: `npm run db:setup` (`migrate deploy` + `db seed`).
+   If you already have `schemes` but seed fails with "table does not exist" (e.g. `tags`), apply pending migrations, then seed:
 
-- App: [http://localhost:3000](http://localhost:3000)
-- Health: `GET /api/health` → `{ ok, db, legal }` (all public JSON includes a `legal` disclosure block)
+   ```bash
+   npm run db:migrate
+   npm run db:seed
+   ```
 
-### Check database connectivity
+   Or in one command: `npm run db:setup` (`migrate deploy` + `db seed`).
 
-```bash
-npm run db:ping
-```
+3. Open the app at [http://localhost:3000](http://localhost:3000). Health: `GET /api/health` returns `{ ok, db, legal }` (all public JSON includes a `legal` disclosure block).
+
+4. Optionally check database connectivity:
+
+   ```bash
+   npm run db:ping
+   ```
 
 ## Environment variables
 
@@ -64,7 +84,7 @@ Copy `.env.example` and fill in values. Commonly used:
 
 Full tables and production notes: **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
 
-## NPM scripts
+## NPM Scripts
 
 | Script | Description |
 |--------|-------------|
@@ -80,7 +100,7 @@ Full tables and production notes: **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
 | `npm run db:ping` | Run `SELECT 1` against `DATABASE_URL` |
 | `npm run db:studio` | Prisma Studio |
 
-## API routes (overview)
+## API Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -119,7 +139,7 @@ Production:
 npx prisma migrate deploy
 ```
 
-## Project structure
+## Project Structure
 
 ```
 app/api/       Next.js route handlers (public, user, admin, analytics)
@@ -134,10 +154,10 @@ tests/         Vitest tests (npm test)
 
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** — Vercel, Hostinger/MySQL, `DATABASE_URL`, CORS, Upstash
 
-## License
+## Status
 
 Private project (`"private": true` in `package.json`).
 
-## Author
+---
 
-Salil Samdarshy - https://github.com/salil1993
+Built by **[Salil Samdarshy](https://github.com/salil1993)**
